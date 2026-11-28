@@ -13,7 +13,7 @@ ENGINE_DIR = Path(__file__).resolve().parents[1]
 
 SAMPLE_THOTH_TOML = """\
 [threads]
-title_prefix = "Personal Bot | "
+title_prefix = "Thoth At Home | "
 workspace_default = "local"
 default_model = { provider = "claudeAgent", model = "claude-opus-5-5", label = "Claude Opus 5.5" }
 """
@@ -49,19 +49,19 @@ class TestThreadPlanCLI(unittest.TestCase):
     def test_validate_and_prefix_idempotency(self) -> None:
         val = j(run_cli(self.root, "validate"))
         self.assertTrue(val["ok"])
-        self.assertEqual(val["title_prefix"], "Personal Bot | ")
+        self.assertEqual(val["title_prefix"], "Thoth At Home | ")
 
         p1 = j(run_cli(self.root, "prepare", "--title", "Weekly review", "--task", "Review open tasks"))
         self.assertEqual(p1["action"], "create")
-        self.assertEqual(p1["title"], "Personal Bot | Weekly review")
+        self.assertEqual(p1["title"], "Thoth At Home | Weekly review")
         self.assertEqual(p1["model_source"], "instance_default")
         self.assertEqual(p1["model_selection"]["model"], "claude-opus-5-5")
         self.assertTrue(p1["client_request_id"].startswith("thread-"))
         self.assertTrue(p1["fresh_history"])
 
         # Already prefixed -> never doubled
-        p2 = j(run_cli(self.root, "prepare", "--title", "personal bot | Weekly review", "--task", "Review"))
-        self.assertEqual(p2["title"], "Personal Bot | Weekly review")
+        p2 = j(run_cli(self.root, "prepare", "--title", "thoth at home | Weekly review", "--task", "Review"))
+        self.assertEqual(p2["title"], "Thoth At Home | Weekly review")
 
     def test_missing_inputs_and_title_only(self) -> None:
         ask = j(run_cli(self.root, "prepare"))
@@ -75,7 +75,7 @@ class TestThreadPlanCLI(unittest.TestCase):
         task_only = j(run_cli(self.root, "prepare", "--task", "Debug CI failures"))
         self.assertIsNone(task_only["title"])
         self.assertTrue(task_only["title_needs_derivation"])
-        self.assertEqual(task_only["title_prefix"], "Personal Bot | ")
+        self.assertEqual(task_only["title_prefix"], "Thoth At Home | ")
 
     def test_model_precedence_and_flags(self) -> None:
         # --host-default beats instance default

@@ -122,10 +122,15 @@ def test_state_clis_refuse_linked_worktree_and_honor_overrides(tmp_path: Path) -
 
 def test_non_state_helper_clis_still_work_in_linked_worktree(tmp_path: Path) -> None:
     main_repo, wt = _init_repo_with_worktree(tmp_path)
-    (wt / "thoth.toml").write_text('[threads]\ntitle_prefix = "Test | "\n', encoding="utf-8")
+    (wt / "thoth.toml").write_text('[threads]\nworkspace_default = "local"\n', encoding="utf-8")
+    (wt / "AGENTS.md").write_text("**Agent name:** Test\n", encoding="utf-8")
 
     code, out, err = _run_cli("thread_plan.cli", ["validate"], cwd=wt)
     assert code == 0, f"thread-plan failed in linked worktree: {err}"
+    assert json.loads(out)["ok"] is True
+
+    code, out, err = _run_cli("thread_name.cli", ["validate"], cwd=wt)
+    assert code == 0, f"thread-name failed in linked worktree: {err}"
     assert json.loads(out)["ok"] is True
 
     (wt / "harnesses.toml").write_text(

@@ -13,7 +13,6 @@ ENGINE_DIR = Path(__file__).resolve().parents[1]
 
 SAMPLE_THOTH_TOML = """\
 [threads]
-title_prefix = "Thoth At Home | "
 workspace_default = "local"
 default_model = { provider = "claudeAgent", model = "claude-opus-5-5", label = "Claude Opus 5.5" }
 """
@@ -42,6 +41,7 @@ class TestThreadPlanCLI(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
         (self.root / "thoth.toml").write_text(SAMPLE_THOTH_TOML, encoding="utf-8")
+        (self.root / "AGENTS.md").write_text("**Agent name:** Thoth At Home\n", encoding="utf-8")
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
@@ -49,7 +49,7 @@ class TestThreadPlanCLI(unittest.TestCase):
     def test_validate_and_prefix_idempotency(self) -> None:
         val = j(run_cli(self.root, "validate"))
         self.assertTrue(val["ok"])
-        self.assertEqual(val["title_prefix"], "Thoth At Home | ")
+        self.assertNotIn("title_prefix", val)
 
         p1 = j(run_cli(self.root, "prepare", "--title", "Weekly review", "--task", "Review open tasks"))
         self.assertEqual(p1["action"], "create")
@@ -96,6 +96,7 @@ class TestThreadPlanCLI(unittest.TestCase):
 
     def test_missing_config_and_bad_config(self) -> None:
         (self.root / "thoth.toml").unlink()
+        (self.root / "AGENTS.md").unlink()
         plain = j(run_cli(self.root, "prepare", "--title", "Plain"))
         self.assertEqual(plain["title"], "Plain")
         self.assertEqual(plain["model_source"], "host_default")
@@ -104,6 +105,12 @@ class TestThreadPlanCLI(unittest.TestCase):
         proc = run_cli(self.root, "validate", check=False)
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("unknown key", proc.stderr)
+
+        # The prefix comes from AGENTS.md; [threads] rejects title_prefix
+        (self.root / "thoth.toml").write_text('[threads]\ntitle_prefix = "X | "\n', encoding="utf-8")
+        proc = run_cli(self.root, "validate", check=False)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("title_prefix", proc.stderr)
 
     def test_telemetry_stats_and_engine_refusal(self) -> None:
         run_cli(self.root, "prepare", "--title", "A", "--task", "do A")

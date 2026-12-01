@@ -1,13 +1,12 @@
 """CLI for declarative top-level thread creation planning (`thread-plan`).
 
 Reads optional `[threads]` from `<root>/thoth.toml`:
-- `title_prefix`: applied idempotently (once) to new thread titles
 - `default_model`: `{ provider, model, label?, options? }` used when no model is requested
 - `workspace_default`: default workspace mode (default: `"local"`)
 
 Subcommands:
 - `validate` — strictly validate `[threads]` in `thoth.toml`
-- `prepare`  — compute normalized title, model selection, starter prompt framing,
+- `prepare`  — compute prefixed title (via `thread_name`), model selection, starter prompt framing,
                idempotency key (`client_request_id`), and report contract; logs telemetry
 - `stats`    — summarize thread-plan usage and model-source breakdown
 """
@@ -23,6 +22,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from thread_name.cli import apply_prefix_once, load_prefix
 from thoth_core import (
     TELEMETRY_DIR,
     THOTH_CONFIG_FILE,
@@ -34,7 +34,7 @@ from thoth_core import (
 )
 
 TELEMETRY_FILE = "thread-plan.jsonl"
-ALLOWED_SECTION_KEYS = frozenset({"title_prefix", "default_model", "workspace_default"})
+ALLOWED_SECTION_KEYS = frozenset({"default_model", "workspace_default"})
 ALLOWED_MODEL_KEYS = frozenset({"provider", "model", "label", "options"})
 
 
@@ -43,7 +43,7 @@ def load_threads_config(root: Path) -> tuple[dict[str, Any], list[str]]:
     if parse_err:
         return {}, [parse_err]
     if raw is None or "threads" not in raw:
-        return {"title_prefix": "", "default_model": None, "workspace_default": "local"}, []
+        return {"default_model": None, "workspace_default": "local"}, []
 
     sec = raw["threads"]
     if not isinstance(sec, dict):
@@ -53,14 +53,6 @@ def load_threads_config(root: Path) -> tuple[dict[str, Any], list[str]]:
     unknown = sorted(set(sec.keys()) - ALLOWED_SECTION_KEYS)
     if unknown:
         errors.append(f"[threads] has unknown key(s): {', '.join(unknown)}")
-
-    title_prefix = ""
-    if "title_prefix" in sec:
-        tp = sec["title_prefix"]
-        if not isinstance(tp, str):
-            errors.append("[threads].title_prefix must be a string")
-        else:
-            title_prefix = tp
 
     workspace_default = "local"
     if "workspace_default" in sec:
@@ -97,21 +89,9 @@ def load_threads_config(root: Path) -> tuple[dict[str, Any], list[str]]:
                     default_model["options"] = dm["options"]
 
     return {
-        "title_prefix": title_prefix,
         "default_model": default_model,
         "workspace_default": workspace_default,
     }, errors
-
-
-def apply_prefix_once(title: str, prefix: str) -> str:
-    clean_title = title.strip()
-    if not prefix:
-        return clean_title
-    if clean_title.lower().startswith(prefix.strip().lower()):
-        # Preserve canonical prefix casing without doubling
-        rest = clean_title[len(prefix.strip()) :].lstrip(" ")
-        return f"{prefix}{rest}" if rest else clean_title
-    return f"{prefix}{clean_title}"
 
 
 def cmd_validate(root: Path, _args: argparse.Namespace) -> None:
@@ -133,7 +113,6 @@ def cmd_prepare(root: Path, args: argparse.Namespace) -> None:
 
     raw_title = (args.title or "").strip()
     raw_task = (args.task or "").strip()
-    prefix = cfg["title_prefix"]
 
     if not raw_title and not raw_task:
         if not args.no_log:
@@ -151,12 +130,9 @@ def cmd_prepare(root: Path, args: argparse.Namespace) -> None:
         }, ensure_ascii=False))
         return
 
-    if raw_title:
-        title: str | None = apply_prefix_once(raw_title, prefix)
-        title_needs_derivation = False
-    else:
-        title = None
-        title_needs_derivation = True
+    prefix = load_prefix(root)
+    title = apply_prefix_once(raw_title, prefix) if raw_title else None
+    title_needs_derivation = title is None
 
     # Model resolution: explicit --host-default > explicit --model/--provider > instance default > host default
     if args.host_default and (args.model or args.provider):
@@ -290,8 +266,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("validate", help="Validate [threads] config in thoth.toml.")
 
-    prep = sub.add_parser("prepare", help="Prepare normalized title, model selection, prompt framing, and idempotency key.")
-    prep.add_argument("--title", help="Requested thread title (prefix applied idempotently).")
+    prep = sub.add_parser("prepare", help="Prepare prefixed title, model selection, prompt framing, and idempotency key.")
+    prep.add_argument("--title", help="Thread title (instance prefix applied once via thread_name).")
     prep.add_argument("--task", help="Requested work/prompt for the new thread.")
     prep.add_argument("--model", help="Explicitly requested model name or ID.")
     prep.add_argument("--provider", help="Explicitly requested provider ID.")

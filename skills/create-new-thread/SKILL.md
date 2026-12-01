@@ -5,7 +5,7 @@ description: Create a separate top-level chat or thread in the active host with 
 
 # Create New Thread (`thread-plan`)
 
-Prepare the normalized title, model selection, starter prompt framing, and `client_request_id` from `thoth.toml`:
+When a title or task is given, settle the title per the `thread-naming` skill and pass it via `--title` (`thread-plan prepare` applies the prefix). Then prepare the plan (prefixed title, model selection, starter prompt framing, `client_request_id`):
 
 ```sh
 uv run --project <thoth> thread-plan prepare [--title "..."] [--task "..."] [--model "..."] [--effort "..."] [--host-default] [--workspace "..."]

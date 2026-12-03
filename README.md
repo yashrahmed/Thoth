@@ -13,5 +13,6 @@ Minimal, reusable persistent-agent engine (v2) — clean separation between engi
   - [`auto-commit`](skills/auto-commit/SKILL.md) — path-scoped local commits of touched instance state (`thoth.toml` `[auto_commit]`) via `auto-commit`
   - [`create-new-thread`](skills/create-new-thread/SKILL.md) — declarative top-level thread creation planning (`thoth.toml` `[threads]`) via `thread-plan`
   - [`thread-naming`](skills/thread-naming/SKILL.md) — thread title policy: compose, prefix with the agent name from `AGENTS.md`, and drift-aware retitling via `thread-name`
+  - [`ascii-flow-tree`](skills/ascii-flow-tree/SKILL.md) — top-to-bottom Unicode box-drawing trees for sequences, pipelines, timelines, and failure flows
 
 > **Archive:** The previous Cloudflare Workers chat application (v1) is preserved at git tag [`v1-cloudflare-chat`](../../tree/v1-cloudflare-chat).

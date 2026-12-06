@@ -15,5 +15,8 @@ Minimal, reusable persistent-agent engine (v2) — clean separation between engi
   - [`thread-naming`](skills/thread-naming/SKILL.md) — thread title policy: compose, prefix with the agent name from `AGENTS.md`, and drift-aware retitling via `thread-name`
   - [`ascii-flow-tree`](skills/ascii-flow-tree/SKILL.md) — top-to-bottom Unicode box-drawing trees for sequences, pipelines, timelines, and failure flows
   - [`shape-response`](skills/shape-response/SKILL.md) — clarity-first, visual-first reply and outbound writing style (both default and on-demand)
+  - [`init-system-design-v0.1`](skills/init-system-design-v0.1/SKILL.md) — bootstrap a disposable, executable Python Design Twin (Seed v0) for greenfield or brownfield multi-service systems
+  - [`refine-system-design-v0.1`](skills/refine-system-design-v0.1/SKILL.md) — ingest new ground truth, falsify, triage, and converge an Executable Design Twin
+  - [`export-system-design-v0.1`](skills/export-system-design-v0.1/SKILL.md) — export portable locked state, golden fixtures, sequence diagrams, and ranked open questions with why they matter at any stage
 
 > **Archive:** The previous Cloudflare Workers chat application (v1) is preserved at git tag [`v1-cloudflare-chat`](../../tree/v1-cloudflare-chat).

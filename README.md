@@ -18,5 +18,7 @@ Minimal, reusable persistent-agent engine (v2) — clean separation between engi
   - [`init-system-design-v0.1`](skills/init-system-design-v0.1/SKILL.md) — bootstrap a disposable, executable Python Design Twin (Seed v0) for greenfield or brownfield multi-service systems
   - [`refine-system-design-v0.1`](skills/refine-system-design-v0.1/SKILL.md) — ingest new ground truth, falsify, triage, and converge an Executable Design Twin
   - [`export-system-design-v0.1`](skills/export-system-design-v0.1/SKILL.md) — export portable locked state, golden fixtures, sequence diagrams, and ranked open questions with why they matter at any stage
+  - [`team-manager-scan`](skills/team-manager-scan/SKILL.md) — read-only cursor-based operational sweep across a team's registered upstream sources (`teams/registry.toml`), returning a compact prioritized brief
+  - [`team-manager-save`](skills/team-manager-save/SKILL.md) — persist durable team-management updates across `thoth-mem`, `todo-list`, `teams/`, and `work-artifacts/`, advance scan cursors, and commit via `auto-commit`
 
 > **Archive:** The previous Cloudflare Workers chat application (v1) is preserved at git tag [`v1-cloudflare-chat`](../../tree/v1-cloudflare-chat).

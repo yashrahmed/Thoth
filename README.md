@@ -20,5 +20,6 @@ Minimal, reusable persistent-agent engine (v2) — clean separation between engi
   - [`export-system-design-v0.1`](skills/export-system-design-v0.1/SKILL.md) — export portable locked state, golden fixtures, sequence diagrams, and ranked open questions with why they matter at any stage
   - [`team-manager-scan`](skills/team-manager-scan/SKILL.md) — read-only cursor-based operational sweep across a team's registered upstream sources (`teams/registry.toml`), returning a compact prioritized brief
   - [`team-manager-save`](skills/team-manager-save/SKILL.md) — persist durable team-management updates across `thoth-mem`, `todo-list`, `teams/`, and `work-artifacts/`, advance scan cursors, and commit via `auto-commit`
+  - [`teams-message-formatting`](skills/teams-message-formatting/SKILL.md) — format and reformat Microsoft Teams chat and channel messages (HTML, blank-line spacing, lists, `@mentions`, table fallbacks, in-place edits, and verification)
 
 > **Archive:** The previous Cloudflare Workers chat application (v1) is preserved at git tag [`v1-cloudflare-chat`](../../tree/v1-cloudflare-chat).

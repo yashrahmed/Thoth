@@ -1,6 +1,6 @@
 ---
 name: export-system-design-v0.1
-description: Export portable, language-neutral artifacts from an Executable Design Twin at any stage—mid-flight snapshot, converged handoff, or early downgrade/bailout—always emitting both the current locked state and every remaining ambiguity/open question with why it matters. Use to share design status, hand off to implementing teams, or cleanly retire the Python twin without losing settled work.
+description: Export portable artifacts (locked state + open questions) from an Executable Design Twin for mid-flight snapshots, team handoffs, or cleanly retiring the Python twin.
 ---
 
 # Export System Design (v0.1)

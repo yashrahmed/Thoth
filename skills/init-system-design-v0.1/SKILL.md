@@ -1,6 +1,6 @@
 ---
 name: init-system-design-v0.1
-description: Bootstrap a disposable, executable Python Design Twin (Seed v0) for any multi-service design—blank-slate greenfield, adding new services, or changing existing flows—from prose specs, diagrams, repos, DB DDLs, external APIs, and aggregate data profiles, with isolated per-service persistence, stateful external API reference models, fidelity tags, strict domain types, and a fault-injecting bus.
+description: Bootstrap a disposable Python Design Twin (Seed v0) for multi-service greenfield or existing-flow designs from specs, diagrams, repos, DDLs, APIs, and data profiles.
 ---
 
 # Init System Design (v0.1)

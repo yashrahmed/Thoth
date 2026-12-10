@@ -1,6 +1,6 @@
 ---
 name: teams-message-formatting
-description: Format and reformat Microsoft Teams chat and channel messages for clean rendering (supported HTML tags, blank-line spacing, scannable lists, @mentions, table fallbacks, in-place chat edits, and read-back verification). Use before sending or replying to any non-trivial Teams message, and on demand when asked to "reformat", "fix formatting", or "fix spacing" on a Teams message.
+description: Format and reformat Microsoft Teams chat and channel messages (HTML, spacing, lists, @mentions, tables, in-place edits). Use before sending or on "reformat"/"fix spacing".
 ---
 
 # Teams Message Formatting

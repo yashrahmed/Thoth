@@ -1,6 +1,6 @@
 ---
 name: team-manager-save
-description: Persists durable team-management updates across the owning stores (thoth-mem, todo-list, teams/registry.toml, teams/<slug>/{profile,goals}.md, work-artifacts/<slug>/), advances per-team scan cursors in intake/cursors.json, and commits local state via auto-commit. Use after decisions, external posts/writes, artifact updates, end-of-day sweeps, before /compact, or when settling a team thread.
+description: Persist durable team updates (thoth-mem, todo-list, teams/, artifacts), advance scan cursors, and auto-commit. Use after decisions, external writes, sweeps, or /compact.
 ---
 
 # Team Manager Save

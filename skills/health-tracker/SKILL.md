@@ -1,6 +1,6 @@
 ---
 name: health-tracker
-description: Log, count, fix, sync, or summarize daily health and workout entries (trainer & solo workouts, meals, weight/waist, CPAP, meds, diet slips) via health-track, with separate two-way sync to the owner's Google Sheet. Use for any workout/trainer session count, food, body, sleep, med, or slip report, "sync health", or a weekly check-in.
+description: Log, count, fix, summarize, or Google-Sheet-sync health entries (workouts, meals, weight/waist, CPAP, meds, slips) via health-track. Use for reports, sync, or check-ins.
 ---
 
 # Health Tracker (`health-track`)

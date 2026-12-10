@@ -1,6 +1,6 @@
 ---
 name: refine-system-design-v0.1
-description: Iteratively ingest new ground truth (fresh codebases, DB/QA access, partner traces, or answers), falsify, triage, and converge an Executable Design Twin created by init-system-design-v0.1. Use after Seed Gate passes; pair with export-system-design-v0.1 at any stage to emit a snapshot, final handoff, or early downgrade.
+description: Ingest new ground truth (code, DB/QA data, traces, answers), falsify, and converge an Executable Design Twin after Seed Gate; pair with export-system-design-v0.1.
 ---
 
 # Refine System Design (v0.1)

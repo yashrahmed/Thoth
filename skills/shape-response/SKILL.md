@@ -1,6 +1,6 @@
 ---
 name: shape-response
-description: Shape replies, explanations, summaries, notes, and outbound messages or documents for maximum clarity on the first read—visual-first for learning, short scannable chunks upfront, and fewer correction rounds. Apply by default to replies, explanations, and anything drafted in the owner's name, and on demand when asked to "apply my style", "write it like me", "shorten", "simplify", "compact this", or "make it readable".
+description: Shape replies, explanations, summaries, and outbound drafts for first-read clarity (visual-first, scannable). Apply by default, or on "apply my style", "shorten", or "simplify".
 ---
 
 # Shape Response

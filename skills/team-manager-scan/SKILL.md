@@ -1,6 +1,6 @@
 ---
 name: team-manager-scan
-description: Sweeps a team's registered upstream sources (chat, direct messages, email, work-item tracker, code repositories, standups, infrastructure) configured in teams/registry.toml using per-source cursors, returning a compact prioritized brief. Use for "what's going on with <team>", "anything I need to take care of", standup prep, or delivery checks. Read-only; pair with team-manager-save to persist changes.
+description: Read-only sweep of a team's registered sources in teams/registry.toml for a prioritized brief. Use for "what's going on with <team>", standup prep, or delivery checks.
 ---
 
 # Team Manager Scan
